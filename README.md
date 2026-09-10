@@ -158,3 +158,4 @@ MIT. See [LICENSE](LICENSE).
 Inspired by my friend David M., who got me into vibecoding.
 
 This project was written entirely by [Claude Code](https://claude.com/claude-code), including the reverse-engineering of the RAF file format, the two Quick Look extensions, and every debugging session in between, while I watched YouTube.
+
