@@ -1,0 +1,102 @@
+name: RAFQuickLook
+options:
+  bundleIdPrefix: com.pavlo.RAFQuickLook
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+settings:
+  base:
+    # Ad-hoc signing ("-") needs no Apple Developer account and works for any local build.
+    # If you have a team and prefer a normal Apple Development signature, override with:
+    #   CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM=<your team ID> xcodebuild ...
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  RAFQuickLook:
+    type: application
+    platform: macOS
+    sources:
+      - path: RAFQuickLook
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pavlo.RAFQuickLook
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        COMBINE_HIDPI_IMAGES: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_LSUIElement: NO
+    entitlements:
+      path: RAFQuickLook/RAFQuickLook.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+    dependencies:
+      - target: RAFThumbnail
+        embed: true
+        codeSign: true
+      - target: RAFPreview
+        embed: true
+        codeSign: true
+
+  RAFThumbnail:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: RAFThumbnail
+      - path: Shared
+        buildPhase: sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pavlo.RAFQuickLook.Thumbnail
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: RAFThumbnail/Info.plist
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/../../../../Frameworks"
+          - "@executable_path/../../Frameworks"
+    entitlements:
+      path: RAFThumbnail/RAFThumbnail.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+
+  RAFPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: RAFPreview
+      - path: Shared
+        buildPhase: sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pavlo.RAFQuickLook.Preview
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: RAFPreview/Info.plist
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/../../../../Frameworks"
+          - "@executable_path/../../Frameworks"
+    entitlements:
+      path: RAFPreview/RAFPreview.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+
+schemes:
+  RAFQuickLook:
+    build:
+      targets:
+        RAFQuickLook: all
+    run:
+      config: Debug

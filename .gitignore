@@ -1,0 +1,25 @@
+# Build output
+build/
+DerivedData/
+*.dSYM.zip
+*.dSYM
+
+# XcodeGen-generated project - regenerate with `xcodegen generate`
+*.xcodeproj
+
+# Xcode user state and workspace noise
+*.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
