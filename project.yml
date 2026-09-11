@@ -28,12 +28,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.pavlo.RAFQuickLook
-        INFOPLIST_KEY_NSHumanReadableCopyright: ""
         COMBINE_HIDPI_IMAGES: YES
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_NSPrincipalClass: NSApplication
-        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        INFOPLIST_KEY_LSUIElement: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: RAFQuickLook/Info.plist
     entitlements:
       path: RAFQuickLook/RAFQuickLook.entitlements
       properties:
